@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IAK-STEEM EDUCATION - Documentation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="./Images/idara logo.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1A144C;
+            --primary-accent: #01B7C5;
+            --secondary-gray: #7A7D7D;
+            --pure-white: #FFFFFF;
+            --light-bg: #f8f9fa;
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--pure-white);
+            color: var(--primary-dark);
+            overflow-x: hidden;
+            position: relative;
+            background: linear-gradient(135deg, rgba(26, 20, 76, 0.05) 0%, rgba(1, 183, 197, 0.05) 100%);
+        }
+       
+       
+
+        /* Component Animation */
+        .component-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .component {
+            position: absolute;
+            opacity: 0.15;
+            animation: float linear infinite;
+            pointer-events: none;
+            user-select: none;
+            transform-origin: center;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* Animation Keyframes */
+        @keyframes float {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        @keyframes float-reverse {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        /* Header Styles */
+        .nav-item {
+            margin-right: 0.75rem;
+        }
+        
+        .nav-item:last-child {
+            margin-right: -5px;
+        }
+        
+        .navbar-nav {
+            margin-left: 5.5rem;
+        }
+        
+        .nav-link {
+            color: #1A144C !important;
+            font-size: 16px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            transition: var(--transition);
+            margin: 0 5px;
+        }
+
+        .nav-link:hover {
+            background-color: #01B7C5;
+            color: #ffffff !important;
+        }
+
+        .btn:hover {
+            background-color: transparent !important;
+            color: #01B7C5 !important;
+            border: 2px solid #01B7C5;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 20px 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h2 span {
+            color: var(--primary-accent);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--secondary-gray);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .secondary-button {
+            background-color: transparent;
+            color: var(--primary-dark);
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--primary-dark);
+        }
+
+        .secondary-button:hover {
+            background-color: var(--primary-dark);
+            color: var(--pure-white);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-dark);
+        }
+
+        .about-text h2 span {
+            color: var(--primary-accent);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--secondary-gray);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .value-card i {
+            font-size: 3rem;
+            color: var(--primary-accent);
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .value-card p {
+            font-size: 1rem;
+            color: var(--secondary-gray);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--pure-white);
+            padding: 70px 20px 30px;
+            position: relative;
+            z-index: 2;
+            margin-top: 80px;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0,10 Q50,0 100,10 Z" fill="%231A144C"/></svg>');
+            background-size: 100% 100%;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-accent);
+        }
+
+        .footer-col p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--pure-white);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a i {
+            margin-right: 10px;
+            color: var(--primary-accent);
+            width: 20px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-accent);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 150px 20px 80px;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .about-text h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Component Animation -->
+    <div class="component-animation" id="componentAnimation"></div>
+
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm bg-white" style="padding: 15px 0; background-color: rgba(255, 255, 255, 0.95);">
+        <div class="container-fluid px-4">
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="./Images/idara logo.png" alt="IAK-STEEM Logo" class="me-2" style="height: 80px; max-height: 80px; object-fit: contain; display: block; margin-top: -20px; margin-bottom: -20px;">
+            </a>
+
+            <!-- Toggler -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar Links -->
+            <div class="collapse navbar-collapse justify-content-end" id="navbarResponsive">
+                <ul class="navbar-nav mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="./index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="./documentation.html">Documentation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="./shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium active" href="./about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="./contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="./FAQs.html">FAQs</a>
+                    </li>
+                </ul>
+
+                <!-- Enroll Now Button -->
+                <a href="#" class="btn ms-lg-3 mt-3 mt-lg-0 px-4" style="background-color: #01B7C5; color: #fff; border-radius: 30px; font-weight: 600; border: 2px solid #01B7C5;">
+                    Enroll Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Learn More About <span>IAK-STEAM Education</span></h2>
+            <p>Discover our mission, values, and the passionate team behind our cutting-edge educational programs.</p>
+            <div class="hero-buttons">
+                <a href="#" class="secondary-button">Meet Our Team</a>
+                <a href="#" class="secondary-button">Explore Programs</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>About IAK-STEEM</h3>
+                <p>We're dedicated to providing high-quality STEAM education that empowers individuals to achieve their career goals and make a positive impact in the world.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-book"></i> Documentation</a></li>
+                    <li><a href="#"><i class="fas fa-shopping-cart"></i> Shop</a></li>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Popular Courses</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-robot"></i> Robotics & Automation</a></li>
+                    <li><a href="#"><i class="fas fa-microchip"></i> Internet of Things</a></li>
+                    <li><a href="#"><i class="fas fa-code"></i> Arduino Programming</a></li>
+                    <li><a href="#"><i class="fas fa-bolt"></i> Electronics Fundamentals</a></li>
+                    <li><a href="#"><i class="fas fa-laptop-code"></i> Embedded Systems</a></li>
+                    <li><a href="#"><i class="fas fa-paint-brush"></i> Tech-Integrated Arts</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Education Avenue, Karachi, Pakistan</p>
+                <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+                <p><i class="fas fa-envelope"></i> info@iak-steem.edu.pk</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 9:00 AM - 5:00 PM</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 IAK-STEEM EDUCATION. All Rights Reserved. Empowering Minds Through Innovation</p>
+        </div>
+    </footer>
+
+    <script>
+        // Generate animated components with educational elements
+        function createAnimatedComponents() {
+            const container = document.getElementById('componentAnimation');
+            const componentTypes = [
+                {
+                    name: 'motion-essential',
+                    src: 'https://cdn-icons-png.flaticon.com/512/1496/1496031.png', 
+                    width: 80,
+                    height: 80
+                },
+                {
+                    name: 'motion-brickit',
+                    src: 'https://cdn-icons-png.flaticon.com/512/1358/1358023.png', 
+                    width: 70,
+                    height: 70
+                },
+                {
+                    name: 'web-dev',
+                    src: 'https://cdn-icons-png.flaticon.com/512/1006/1006361.png', 
+                    width: 70,
+                    height: 70
+                },
+                {
+                    name: 'scratch-blocks',
+                    src: 'https://cdn-icons-png.flaticon.com/512/3094/3094874.png', 
+                    width: 70,
+                    height: 70
+                },
+                {
+                    name: 'arduino',
+                    src: 'https://cdn-icons-png.flaticon.com/512/3094/3094876.png',
+                    width: 80,
+                    height: 60
+                },
+                {
+                    name: 'breadboard',
+                    src: 'https://cdn-icons-png.flaticon.com/512/3094/3094875.png',
+                    width: 80,
+                    height: 60
+                },
+                {
+                    name: 'resistor',
+                    src: 'https://cdn-icons-png.flaticon.com/512/3094/3094879.png',
+                    width: 60,
+                    height: 30
+                },
+                {
+                    name: 'capacitor',
+                    src: 'https://cdn-icons-png.flaticon.com/512/3094/3094878.png',
+                    width: 40,
+                    height: 60
+                }
+            ];
+
+            // Create 50 components
+            for (let i = 0; i < 50; i++) {
+                const compType = componentTypes[Math.floor(Math.random() * componentTypes.length)];
+                const component = document.createElement('div');
+                component.className = 'component';
+
+                // Set background image
+                component.style.backgroundImage = `url(${compType.src})`;
+
+                // Set random position
+                const left = Math.random() * 100;
+                component.style.left = `${left}%`;
+
+                // Set random size variation
+                const sizeScale = 0.6 + Math.random() * 0.8;
+                component.style.width = `${compType.width * sizeScale}px`;
+                component.style.height = `${compType.height * sizeScale}px`;
+
+                // Set random opacity
+                const opacity = 0.1 + Math.random() * 0.1;
+                component.style.opacity = opacity;
+
+                // Set random animation duration and delay
+                const duration = 15 + Math.random() * 10; // 15-45 seconds
+                const delay = Math.random() * 8; // 0-8 seconds delay
+                component.style.animationDuration = `${duration}s`;
+                component.style.animationDelay = `${delay}s`;
+
+                // Randomly reverse animation direction for some components
+                if (Math.random() > 0.7) {
+                    component.style.animationName = 'float-reverse';
+                }
+
+                container.appendChild(component);
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            createAnimatedComponents();
+            
+            // Interactive course cards
+            const courseCards = document.querySelectorAll('.value-card');
+            courseCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-15px)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('nav');
+                if (window.scrollY > 100) {
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                    header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                } else {
+                    header.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+                    header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                }
+            });
+        });
+    </script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
